@@ -1,11 +1,13 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /rides/{rideId} {
-      allow read: if true;
-      allow create: if request.resource.data.dateTime > request.time;
-      allow update: if request.resource.data.dateTime > request.time;
-      allow delete: if resource.data.dateTime < request.time;
+    // Locked until Firebase Authentication and per-collection authorization
+    // are implemented. MSAL sign-in alone does not authenticate to Firestore.
+    // Deploying these rules blocks all Android client reads and writes.
+    // Trusted Admin SDK operations are unaffected by these client rules.
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
-} 
+}

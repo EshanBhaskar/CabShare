@@ -69,6 +69,23 @@ CabShare is a modern Android application designed to help IIT Patna students fin
    - Enable Firestore Database
    - Set up Firestore security rules
 
+   **Deployment blocker:** The checked-in `firestore.rules` intentionally denies all
+   client reads and writes. Deploying it will block the Android app's database
+   access. The app currently uses MSAL sign-in without establishing a Firebase
+   Auth session. Before enabling client access, integrate Firebase Authentication
+   with the Microsoft identity, implement and emulator-test per-collection rules
+   for ownership, ride participation, and permitted field changes, and verify
+   that unauthenticated users and other users cannot access private data.
+   Do not replace the locked rules with public read/write access. Firebase Admin
+   SDK operations on the trusted backend bypass client security rules.
+   See [Firebase's security rules setup](https://firebase.google.com/docs/firestore/security/get-started)
+   for the authentication requirements and locked rule configuration.
+
+   Keep Firebase Admin SDK service-account JSON files outside source control.
+   Use Application Default Credentials for backend work; do not bundle service
+   accounts into the Android app. Local credential files, logs, build output,
+   and personal IDE settings are excluded through `.gitignore`.
+
 4. **Build and Run**
    - Open the project in Android Studio
    - Sync project with Gradle files
