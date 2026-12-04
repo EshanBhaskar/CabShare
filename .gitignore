@@ -13,3 +13,25 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Local credentials (Firebase Admin credentials must never be committed)
+**/*firebase-adminsdk*.json
+**/*service-account*.json
+**/*serviceAccount*.json
+**/service_account*.json
+*.jks
+*.keystore
+.env
+.env.*
+!.env.example
+
+# Generated files and local backups
+node_modules/
+functions/lib/
+*.log
+.gradle.zip
+*.local
+
+# Personal Android Studio settings
+/.idea/material_theme_project_new.xml
+/.idea/other.xml
